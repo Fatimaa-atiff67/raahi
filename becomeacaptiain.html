@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raahi Hero</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="m-0 bg-white text-slate-800 antialiased" style="font-family: 'Inter', system-ui, sans-serif;">
+
+
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white" style="font-family: 'Inter', system-ui, sans-serif;">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5A623] text-[#0B1626]">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>
+      </span>
+      <span class="text-xl font-extrabold tracking-tight text-[#0B1626]">Raahi</span>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
+      <a href="rides.html" class="hover:text-[#0B1626]">Rides</a>
+      <a href="rentacar.html" class="hover:text-[#0B1626]">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-[#0B1626]">Pricing</a>
+      <a href="becomeacaptiain.html" class="hover:text-[#0B1626]">Become a Captain</a>
+      <a href="about.html" class="hover:text-[#0B1626]">About</a>
+      <a href="contact.html" class="hover:text-[#0B1626]">Contact</a>
+    </nav>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden px-2 text-sm font-semibold text-[#0B1626] sm:block">Log in</a>
+      <a href="#" class="rounded-lg bg-[#F5A623] px-4 py-2.5 text-sm font-bold text-[#0B1626] shadow-md hover:bg-[#E39513]">Sign up</a>
+
+      <!-- Hamburger (mobile and tablet) -->
+      <button id="menuBtn" type="button" class="ml-1 rounded-md p-2 text-[#0B1626] lg:hidden" aria-label="Open menu" aria-expanded="false">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <nav class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-sm font-medium text-slate-700 sm:px-6">
+      <a href="#" class="py-3">Rides</a>
+      <a href="#" class="py-3">Rent a Car</a>
+      <a href="#" class="py-3">Pricing</a>
+      <a href="#" class="py-3">Become a Captain</a>
+      <a href="#" class="py-3">About</a>
+      <a href="#" class="py-3">Contact</a>
+      <a href="#" class="py-3 font-semibold text-[#0B1626] sm:hidden">Log in</a>
+    </nav>
+  </div>
+</header>
+<!-- ================= HEADER END ================= -->
+
+<!-- Put this script just before </body> -->
+<script>
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+</script>
+
+<div class="w-full">
+
+  <!-- Hero -->
+  <div class="bg-[#10233f]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+
+      <!-- Left: text -->
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white">
+          <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          Partner with Pakistan’s growing platform
+        </span>
+
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-white">
+          Drive with Raahi.
+          <span class="block text-[#f5a623]">Earn your way.</span>
+        </h1>
+
+        <p class="mt-5 max-w-md text-sm sm:text-base leading-relaxed text-slate-300">
+          Set your own hours, get weekly payouts and build a future on your terms.
+        </p>
+
+        <a href="#"
+          class="mt-7 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#f5a623] px-5 py-3 text-xs sm:text-sm font-bold text-[#0f2340] shadow-lg hover:bg-[#e69a1c] focus:outline-none focus:ring-2 focus:ring-white transition-colors">
+          Sign up as a captain
+          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <!-- Right: image (apni image ka path src mein lagayein) -->
+      <div class="order-last">
+        <img src="your-image.jpg" alt="Driver beside a car"
+          class="w-full h-56 sm:h-72 lg:h-96 rounded-3xl object-cover text-white" />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="bg-[#162a4a]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-3 divide-x divide-white/15 text-center">
+      <div class="px-2">
+        <p class="text-lg sm:text-2xl font-extrabold text-[#f5a623]">Weekly</p>
+        <p class="mt-1 text-[10px] sm:text-xs text-slate-400">Fast payouts</p>
+      </div>
+      <div class="px-2">
+        <p class="text-lg sm:text-2xl font-extrabold text-[#f5a623]">Low</p>
+        <p class="mt-1 text-[10px] sm:text-xs text-slate-400">Commission</p>
+      </div>
+      <div class="px-2">
+        <p class="text-lg sm:text-2xl font-extrabold text-[#f5a623]">100%</p>
+        <p class="mt-1 text-[10px] sm:text-xs text-slate-400">Flexible hours</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="w-full bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+    <!-- Heading -->
+    <div class="text-center">
+      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-600">Captain benefits</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        More than a way to earn
+      </h2>
+    </div>
+
+    <!-- Benefit cards -->
+    <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+      <!-- Weekly payouts -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 8 9 5 9-5"/><path d="M3 12h4l2 2h6l2-2h4"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">Weekly payouts</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+      <!-- Fuel discounts -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">Fuel discounts</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+      <!-- Accident insurance -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">Accident insurance</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+      <!-- In-app support -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">In-app support</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+      <!-- Free training -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">Free training</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+      <!-- Performance bonuses -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+        <h3 class="mt-5 text-[15px] font-bold text-slate-900">Performance bonuses</h3>
+        <p class="mt-2 text-xs text-slate-500">Practical support designed around your working day.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="w-full bg-slate-50">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+    <!-- Heading -->
+    <h2 class="mx-auto max-w-md sm:max-w-xl text-center text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+      Start earning in four simple steps
+    </h2>
+
+    <!-- Steps -->
+    <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <p class="text-xs font-bold text-amber-600">01</p>
+        <h3 class="mt-8 text-base sm:text-lg font-bold text-slate-900">Sign up</h3>
+        <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-500">Quick, guided and fully supported.</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <p class="text-xs font-bold text-amber-600">02</p>
+        <h3 class="mt-8 text-base sm:text-lg font-bold text-slate-900">Upload documents</h3>
+        <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-500">Quick, guided and fully supported.</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <p class="text-xs font-bold text-amber-600">03</p>
+        <h3 class="mt-8 text-base sm:text-lg font-bold text-slate-900">Vehicle check</h3>
+        <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-500">Quick, guided and fully supported.</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <p class="text-xs font-bold text-amber-600">04</p>
+        <h3 class="mt-8 text-base sm:text-lg font-bold text-slate-900">Start earning</h3>
+        <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-500">Quick, guided and fully supported.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="w-full bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-start">
+
+    <!-- Left: requirements -->
+    <div>
+      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-600">Who can join</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Simple requirements
+      </h2>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <!-- For you -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 class="text-[15px] font-bold text-slate-900">For you</h3>
+          <ul class="mt-5 space-y-4 text-xs text-slate-500">
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Age 21 or older
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Valid CNIC
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Valid driving license
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Clean driving record
+            </li>
+          </ul>
+        </div>
+
+        <!-- For your vehicle -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
+          <h3 class="text-[15px] font-bold text-slate-900">For your vehicle</h3>
+          <ul class="mt-5 space-y-4 text-xs text-slate-500">
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Model 2012 or newer
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Registration papers
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Fitness certificate
+            </li>
+            <li class="flex items-center gap-3">
+              <svg class="h-3.5 w-3.5 shrink-0 text-green-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Clean interior
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right: earnings calculator -->
+    <div class="rounded-3xl bg-[#10233f] p-5 sm:p-7 shadow-2xl">
+      <p class="text-[11px] font-bold uppercase tracking-widest text-[#f5a623]">Earnings calculator</p>
+      <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Plan your week</h3>
+
+      <!-- Hours per day -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between text-xs">
+          <label for="hours" class="font-semibold text-white">Hours per day</label>
+          <span id="hoursLabel" class="font-bold text-[#f5a623]">8 hours</span>
+        </div>
+        <input id="hours" type="range" min="1" max="14" value="8" class="mt-3 w-full cursor-pointer accent-[#f5a623]" />
+      </div>
+
+      <!-- Days per week -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between text-xs">
+          <label for="days" class="font-semibold text-white">Days per week</label>
+          <span id="daysLabel" class="font-bold text-[#f5a623]">5 days</span>
+        </div>
+        <input id="days" type="range" min="1" max="7" value="5" class="mt-3 w-full cursor-pointer accent-[#f5a623]" />
+      </div>
+
+      <!-- Vehicle type -->
+      <div class="mt-5">
+        <label for="vehicle" class="block text-xs font-bold text-slate-300">Vehicle type</label>
+        <select id="vehicle"
+          class="mt-2 w-full rounded-lg bg-white px-3.5 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#f5a623]">
+          <option value="500-600">Bike</option>
+          <option value="800-950" selected>Car</option>
+          <option value="1000-1150">AC Car</option>
+          <option value="600-700">Rickshaw</option>
+        </select>
+      </div>
+
+      <!-- Result -->
+      <div class="mt-5 rounded-xl bg-[#22365a] p-4 sm:p-5">
+        <p class="text-[11px] text-slate-300">Estimated weekly earnings</p>
+        <p id="result" class="mt-1 text-xl sm:text-2xl font-extrabold text-[#f5a623]">Rs. 32,000–38,000</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Calculator logic -->
+  <script>
+    const hours = document.getElementById('hours');
+    const days = document.getElementById('days');
+    const vehicle = document.getElementById('vehicle');
+
+    function update() {
+      const h = Number(hours.value);
+      const d = Number(days.value);
+      const [low, high] = vehicle.value.split('-').map(Number);
+      const total = h * d;
+
+      document.getElementById('hoursLabel').textContent = h + (h === 1 ? ' hour' : ' hours');
+      document.getElementById('daysLabel').textContent = d + (d === 1 ? ' day' : ' days');
+      document.getElementById('result').textContent =
+        'Rs. ' + (total * low).toLocaleString('en-US') + '–' + (total * high).toLocaleString('en-US');
+    }
+
+    [hours, days, vehicle].forEach(el => el.addEventListener('input', update));
+    update();
+  </script>
+</div>
+
+<div class="w-full">
+
+  <!-- Apply section -->
+  <div class="bg-[#10233f]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- Left: text -->
+      <div>
+        <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#f5a623]">Apply today</p>
+        <h2 class="mt-3 max-w-md text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          Your next chapter starts here
+        </h2>
+        <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-slate-300">
+          Complete the form and our team will call you within two working days.
+        </p>
+      </div>
+
+      <!-- Right: form card -->
+      <form class="rounded-3xl bg-white p-5 sm:p-6 shadow-xl" onsubmit="return false;">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fullname" class="block text-[11px] font-bold text-slate-800">Full name</label>
+            <input id="fullname" type="text" placeholder="Your full name"
+              class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#f5a623]" />
+          </div>
+          <div>
+            <label for="phone" class="block text-[11px] font-bold text-slate-800">Phone number</label>
+            <input id="phone" type="tel" placeholder="+92"
+              class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#f5a623]" />
+          </div>
+          <div>
+            <label for="city" class="block text-[11px] font-bold text-slate-800">City</label>
+            <input id="city" type="text" placeholder="Lahore"
+              class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#f5a623]" />
+          </div>
+          <div>
+            <label for="vehicle" class="block text-[11px] font-bold text-slate-800">Vehicle model</label>
+            <input id="vehicle" type="text" placeholder="Honda City"
+              class="mt-2 w-full rounded-lg border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#f5a623]" />
+          </div>
+        </div>
+
+        <!-- Upload box -->
+        <label for="docs"
+          class="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-400 px-4 py-8 sm:py-10 text-center hover:bg-slate-50 transition-colors">
+          <svg class="h-5 w-5 text-[#f5a623]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="text-xs font-bold text-[#0f2340]">Upload CNIC &amp; license</span>
+          <span class="text-[10px] text-slate-500">PDF, PNG or JPG</span>
+          <input id="docs" type="file" accept=".pdf,.png,.jpg,.jpeg" multiple class="sr-only" />
+        </label>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="mt-4 w-full rounded-lg bg-[#f5a623] py-3 text-sm font-bold text-[#0f2340] shadow-md hover:bg-[#e69a1c] focus:outline-none focus:ring-2 focus:ring-[#0f2340] focus:ring-offset-2 transition-colors">
+          Submit application
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b1b33] text-slate-300">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] gap-8 lg:gap-10">
+
+        <!-- Brand -->
+        <div class="col-span-2 sm:col-span-3 lg:col-span-1">
+          <div class="inline-flex flex-col items-start gap-1">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5a623] text-[#0b1b33]">
+              <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 7h6a3 3 0 0 1 0 6H10a3 3 0 0 0 0 6h6"/></svg>
+            </span>
+            <span class="text-xs font-extrabold text-white">Raahi</span>
+          </div>
+          <p class="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
+            Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <a href="#" aria-label="Email" class="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors">
+              <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+            </a>
+            <a href="#" aria-label="Chat" class="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors">
+              <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram" class="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 transition-colors">
+              <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h3 class="text-xs font-bold text-[#f5a623]">Company</h3>
+          <ul class="mt-4 space-y-3 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h3 class="text-xs font-bold text-[#f5a623]">Services</h3>
+          <ul class="mt-4 space-y-3 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition-colors">Bike</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Car</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">AC Car</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Car Rental</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h3 class="text-xs font-bold text-[#f5a623]">Support</h3>
+          <ul class="mt-4 space-y-3 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition-colors">Help center</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Safety</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="mt-10 sm:mt-12 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-white/10 py-5 text-[11px] text-slate-500">
+        <p>© 2026 Raahi. All rights reserved.</p>
+        <button type="button" class="inline-flex items-center gap-1 self-start sm:self-auto hover:text-slate-300 transition-colors">
+          English
+          <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose how you travel - Raahi</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen font-sans">
+
+  <!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white" style="font-family: 'Inter', system-ui, sans-serif;">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5A623] text-[#0B1626]">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>
+      </span>
+      <span class="text-xl font-extrabold tracking-tight text-[#0B1626]">Raahi</span>
+    </a>
+
+    <!-- Desktop links -->
+    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
+      <a href="rides.html" class="hover:text-[#0B1626]">Rides</a>
+      <a href="rentacar.html" class="hover:text-[#0B1626]">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-[#0B1626]">Pricing</a>
+      <a href="becomeacaptiain.html" class="hover:text-[#0B1626]">Become a Captain</a>
+      <a href="about.html" class="hover:text-[#0B1626]">About</a>
+      <a href="contact.html" class="hover:text-[#0B1626]">Contact</a>
+    </nav>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden px-2 text-sm font-semibold text-[#0B1626] sm:block">Log in</a>
+      <a href="#" class="rounded-lg bg-[#F5A623] px-4 py-2.5 text-sm font-bold text-[#0B1626] shadow-md hover:bg-[#E39513]">Sign up</a>
+
+      <!-- Hamburger (mobile and tablet) -->
+      <button id="menuBtn" type="button" class="ml-1 rounded-md p-2 text-[#0B1626] lg:hidden" aria-label="Open menu" aria-expanded="false">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <nav class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-sm font-medium text-slate-700 sm:px-6">
+      <a href="#" class="py-3">Rides</a>
+      <a href="#" class="py-3">Rent a Car</a>
+      <a href="#" class="py-3">Pricing</a>
+      <a href="#" class="py-3">Become a Captain</a>
+      <a href="#" class="py-3">About</a>
+      <a href="#" class="py-3">Contact</a>
+      <a href="#" class="py-3 font-semibold text-[#0B1626] sm:hidden">Log in</a>
+    </nav>
+  </div>
+</header>
+<!-- ================= HEADER END ================= -->
+
+<!-- Put this script just before </body> -->
+<script>
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+</script>
+
+
+
+
+
+
+  <!-- ==========================================
+       HEADER / BREADCRUMB SECTION
+       ========================================== -->
+  <section class="w-full bg-[#f8fafc] border-b border-slate-200/70 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-slate-500 mb-5">
+        <button type="button" class="hover:text-slate-800 transition">Home</button>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-600 font-medium">Choose how you travel</span>
+      </nav>
+
+      <!-- Main Heading -->
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight mb-4">
+        Choose how you travel
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-slate-500 text-sm sm:text-base leading-relaxed max-w-xl">
+        From beating rush-hour traffic to a comfortable airport run, there's a Raahi for every journey.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN CONTENT: BIKE CARD / SECTION
+       ========================================== -->
+  <section class="w-full py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- LEFT COLUMN: IMAGE -->
+        <div class="md:col-span-7">
+          <div class="relative w-full h-[280px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden shadow-sm bg-slate-100">
+            <!-- IMAGE LINK YAHAN HAI -->
+            <img 
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" 
+              alt="Bike travel by the coast" 
+              class="w-full h-full object-cover"
+            >
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: DETAILS -->
+        <div class="md:col-span-5 flex flex-col items-start">
+          
+          <!-- Number -->
+          <span class="text-xs font-bold text-slate-400 mb-2">01</span>
+          
+          <!-- Bike Icon -->
+          <div class="text-[#f59e0b] mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="5.5" cy="17.5" r="3.5" />
+              <circle cx="18.5" cy="17.5" r="3.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2" />
+            </svg>
+          </div>
+
+          <!-- Title -->
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight mb-2">
+            Bike
+          </h2>
+
+          <!-- Description -->
+          <p class="text-slate-500 text-sm sm:text-base mb-6">
+            Zip through busy streets and get there faster.
+          </p>
+
+          <!-- Features Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 w-full mb-8 text-xs sm:text-sm text-slate-700">
+            
+            <!-- Feature 1 -->
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>1 passenger</span>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Base fare Rs. 60</span>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Rs. 18 per km</span>
+            </div>
+
+          </div>
+
+          <!-- CTA Button -->
+          <button type="button" class="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-amber-500 text-[#0f172a] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-sm">
+            Book bike
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+<!-- ==========================================
+       02. CAR SECTION (Text Left, Image Right)
+       ========================================== -->
+  <section class="w-full pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left: Details (Order 2 on mobile, 1 on desktop) -->
+        <div class="md:col-span-5 flex flex-col items-start order-2 md:order-1">
+          <span class="text-xs font-bold text-slate-400 mb-2">02</span>
+          
+          <!-- Car Icon -->
+          <div class="text-[#f59e0b] mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M5 17a2 2 0 01-2-2v-3l2-5h14l2 5v3a2 2 0 01-2 2M5 17a2 2 0 002 2h1a2 2 0 002-2m8 0a2 2 0 002 2h1a2 2 0 002-2M7 12h10" />
+            </svg>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight mb-2">Car</h2>
+          <p class="text-slate-500 text-sm sm:text-base mb-6">Comfortable, dependable travel for everyday plans.</p>
+
+          <!-- Features Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 w-full mb-8 text-xs sm:text-sm text-slate-700">
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>4 passengers</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Base fare Rs. 150</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              <span>Rs. 29 per km</span>
+            </div>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-amber-500 text-[#0f172a] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-sm">
+            Book car
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </button>
+        </div>
+
+        <!-- Right: Image (Order 1 on mobile, 2 on desktop) -->
+        <div class="md:col-span-7 order-1 md:order-2">
+          <div class="relative w-full h-[280px] sm:h-[360px] lg:h-[420px] rounded-2xl overflow-hidden shadow-sm bg-slate-100">
+            <img 
+              src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=80" 
+              alt="Red car" 
+              class="w-full h-full object-cover"
+            >
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ac car start -->
+<body class="bg-white m-0 p-0 font-sans">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <section class="w-full min-h-screen flex items-center justify-center px-6 py-10">
+    <div class="max-w-[1000px] w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+
+      <!-- Image Section -->
+      <div class="w-full">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000"
+          alt="Seaside view"
+          class="w-full h-[280px] md:h-[385px] object-cover rounded-2xl"
+        />
+      </div>
+
+      <!-- Content Section -->
+      <div class="w-full">
+
+        <p class="text-gray-300 text-xs font-bold mb-6">03</p>
+
+        <div class="text-amber-500 text-3xl mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg"
+            width="29" height="29" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 7h18v6h-5v8h-2v-8h-4v5H8v-5H3z"/>
+            <path d="M7 3h10"/>
+          </svg>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-5">
+          AC Car
+        </h1>
+
+        <p class="text-gray-500 text-sm md:text-base mb-5">
+          Comfortable, dependable travel for everyday plans.
+        </p>
+
+        <!-- Features -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 mb-7">
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            4 passengers
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            Base fare Rs. 220
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            Rs. 40 per km
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            Air conditioned
+          </div>
+
+        </div>
+
+        <!-- Button -->
+        <button class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold text-sm px-5 py-3 rounded-lg shadow-md transition duration-200">
+          Book ac car
+          <span class="ml-2">→</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+<!-- ac car end -->
+
+
+<!-- rickshaw start -->
+<body class="bg-white m-0 p-0 font-sans">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <section class="w-full min-h-screen flex items-center justify-center px-6 py-10">
+    <div class="max-w-[1030px] w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+
+      <!-- Left Content -->
+      <div class="w-full order-2 md:order-1">
+
+        <p class="text-gray-300 text-xs font-bold mb-7">04</p>
+
+        <!-- Icon -->
+        <div class="text-amber-500 mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg"
+            width="29" height="29" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 17a9 9 0 1 1 18 0"/>
+            <path d="m12 13 4-4"/>
+          </svg>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-5">
+          Rickshaw
+        </h1>
+
+        <p class="text-gray-500 text-sm md:text-base mb-5">
+          Comfortable, dependable travel for everyday plans.
+        </p>
+
+        <!-- Features -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 mb-7">
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            3 passengers
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            Base fare Rs. 100
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-gray-600">
+            <span class="text-green-600">✓</span>
+            Rs. 51 per km
+          </div>
+
+        </div>
+
+        <!-- Button -->
+        <button class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold text-sm px-5 py-3 rounded-lg shadow-md transition duration-200">
+          Book rickshaw
+          <span class="ml-2">→</span>
+        </button>
+
+      </div>
+
+      <!-- Right Image -->
+      <div class="w-full order-1 md:order-2">
+        <img
+          src="rickshaw.webp"
+          alt="Rickshaw travel"
+          class="w-full h-[280px] md:h-[383px] object-cover rounded-2xl"
+        />
+      </div>
+
+    </div>
+  </section>
+
+</body>
+<!-- rickshaw end -->
+
+
+<div class="w-full min-h-screen bg-[#f8f9fb] px-5 sm:px-8 md:px-12 lg:px-[7.5%] py-12 font-sans">
+
+  <!-- Heading -->
+  <div class="mb-9">
+    <h2 class="text-3xl sm:text-4xl font-bold text-[#172033] mb-3 tracking-tight">
+      Compare your options
+    </h2>
+
+    <p class="text-gray-500 text-sm sm:text-base">
+      Transparent fares help you choose with confidence.
+    </p>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
+
+    <table class="w-full min-w-[750px] border-collapse text-left">
+
+      <!-- Table Header -->
+      <thead class="bg-[#fafbfc]">
+        <tr class="border-b border-gray-200">
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            Ride Type
+          </th>
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            Seats
+          </th>
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            AC
+          </th>
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            Base Fare
+          </th>
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            Per KM
+          </th>
+
+          <th class="px-4 py-5 text-[10px] font-bold text-gray-500 uppercase">
+            Best For
+          </th>
+
+        </tr>
+      </thead>
+
+      <!-- Table Body -->
+      <tbody class="text-gray-700 text-xs sm:text-sm">
+
+        <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+          <td class="px-4 py-4 font-bold text-gray-800">Bike</td>
+          <td class="px-4 py-4">1</td>
+          <td class="px-4 py-4">—</td>
+          <td class="px-4 py-4">Rs. 60</td>
+          <td class="px-4 py-4">Rs. 18</td>
+          <td class="px-4 py-4">Traffic</td>
+        </tr>
+
+        <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+          <td class="px-4 py-4 font-bold text-gray-800">Car</td>
+          <td class="px-4 py-4">4</td>
+          <td class="px-4 py-4">—</td>
+          <td class="px-4 py-4">Rs. 150</td>
+          <td class="px-4 py-4">Rs. 29</td>
+          <td class="px-4 py-4">Daily trips</td>
+        </tr>
+
+        <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+          <td class="px-4 py-4 font-bold text-gray-800">AC Car</td>
+          <td class="px-4 py-4">4</td>
+          <td class="px-4 py-4">Yes</td>
+          <td class="px-4 py-4">Rs. 220</td>
+          <td class="px-4 py-4">Rs. 40</td>
+          <td class="px-4 py-4">Comfort</td>
+        </tr>
+
+        <tr class="hover:bg-gray-50 transition">
+          <td class="px-4 py-4 font-bold text-gray-800">Rickshaw</td>
+          <td class="px-4 py-4">3</td>
+          <td class="px-4 py-4">—</td>
+          <td class="px-4 py-4">Rs. 100</td>
+          <td class="px-4 py-4">Rs. 51</td>
+          <td class="px-4 py-4">Short hops</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+
+
+<div class="w-full font-sans bg-white">
+
+  <!-- Safety Section -->
+  <section class="w-full px-5 sm:px-8 lg:px-[6%] pt-8 pb-20">
+
+    <h2 class="text-3xl sm:text-4xl font-bold text-[#172033] text-center mb-9">
+      Safety at every turn
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- Card 1 -->
+      <div class="border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+        <div class="text-amber-500 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-sm font-semibold text-slate-800 mb-3">
+          Live trip sharing
+        </h3>
+
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Smart, built-in protection for every journey.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+        <div class="text-amber-500 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-sm font-semibold text-slate-800 mb-3">
+          SOS button
+        </h3>
+
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Smart, built-in protection for every journey.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+        <div class="text-amber-500 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 2l2.5 2 3.2-.1 1.1 3 2.5 2-1.1 3.1.5 3.1-2.8 1.5-1.5 2.8-3.1-.5-3.1 1.1-2-2.5-3-1.1.1-3.2-2-2.5 2-2.5-.1-3.2 3-1.1 2-2.5 3.2.1z"/>
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+
+        <h3 class="text-sm font-semibold text-slate-800 mb-3">
+          Driver verification
+        </h3>
+
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Smart, built-in protection for every journey.
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+        <div class="text-amber-500 mb-6">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="2"/>
+            <path stroke-linecap="round" d="M11 18h2"/>
+          </svg>
+        </div>
+
+        <h3 class="text-sm font-semibold text-slate-800 mb-3">
+          Trip recording
+        </h3>
+
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Smart, built-in protection for every journey.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FAQ Section -->
+  <section class="w-full bg-[#f8f9fb] px-5 sm:px-8 py-20">
+
+    <div class="max-w-[667px] mx-auto">
+
+      <h2 class="text-3xl sm:text-4xl font-bold text-[#172033] text-center mb-9">
+        Questions, answered
+      </h2>
+
+      <div class="w-full">
+
+        <!-- FAQ 1 (Open by default) -->
+        <details class="group border-t border-gray-200" open>
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-slate-800">
+              How do I book a ride?
+            </span>
+            <svg class="w-4 h-4 shrink-0 text-slate-700 transition-transform group-open:rotate-180"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed pb-5 px-1">
+            Enter your pickup and drop-off, choose a ride type, and confirm. Your captain details appear instantly.
+          </p>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group border-t border-gray-200">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-slate-800">
+              Can I pay in cash?
+            </span>
+            <svg class="w-4 h-4 shrink-0 text-slate-700 transition-transform group-open:rotate-180"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed pb-5 px-1">
+            Yes, you can pay your captain in cash after completing your ride.
+          </p>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="group border-t border-gray-200">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-slate-800">
+              Are Raani captains verified?
+            </span>
+            <svg class="w-4 h-4 shrink-0 text-slate-700 transition-transform group-open:rotate-180"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed pb-5 px-1">
+            Captain verification is an important part of the ride safety process.
+          </p>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="group border-t border-b border-gray-200">
+          <summary class="flex items-center justify-between gap-4 py-5 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-slate-800">
+              Can I cancel my booking?
+            </span>
+            <svg class="w-4 h-4 shrink-0 text-slate-700 transition-transform group-open:rotate-180"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+
+          <p class="text-xs sm:text-sm text-gray-500 leading-relaxed pb-5 px-1">
+            Yes, you can cancel your booking. Cancellation terms may apply.
+          </p>
+        </details>
+
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+
+<div class="w-full font-sans">
+
+  <!-- CTA Section -->
+  <section class="w-full bg-[#faa51b] px-5 sm:px-8 py-10">
+
+    <div class="max-w-[1000px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#101d33] mb-3">
+          Ready to move with Raahi?
+        </h2>
+
+        <p class="text-sm text-[#71521e]">
+          Book a safe, reliable ride in just a few taps.
+        </p>
+      </div>
+
+      <button class="bg-[#10213b] hover:bg-[#1c3455] text-white text-xs font-semibold px-5 py-3 rounded-lg transition flex items-center gap-2 whitespace-nowrap">
+        Book a ride
+        <span class="text-base">→</span>
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer Section -->
+  <footer class="w-full bg-[#0d1b32] text-white px-5 sm:px-8 pt-14 pb-5">
+
+    <div class="max-w-[1000px] mx-auto">
+
+      <!-- Footer Main Content -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16 pb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+
+          <div class="mb-5">
+            <div class="w-8 h-8 bg-[#faa51b] rounded-lg flex items-center justify-center text-[#10213b]">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2.5">
+                <rect x="3" y="4" width="18" height="16" rx="5"/>
+                <path d="M8 9h8M8 15h8"/>
+                <circle cx="8" cy="9" r="1"/>
+                <circle cx="16" cy="15" r="1"/>
+              </svg>
+            </div>
+
+            <p class="text-xs font-bold text-white mt-1">
+              Raahi
+            </p>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-5 max-w-[260px] mb-5">
+            Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.
+          </p>
+
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3">
+
+            <a href="#" aria-label="Email"
+              class="w-7 h-7 rounded-full border border-slate-600 flex items-center justify-center text-sm hover:bg-amber-500 hover:text-slate-900 transition">
+              @
+            </a>
+
+            <a href="#" aria-label="Chat"
+              class="w-7 h-7 rounded-full border border-slate-600 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition">
+
+              <svg class="w-4 h-4" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24"
+                stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+              </svg>
+
+            </a>
+
+            <a href="#" aria-label="Telegram"
+              class="w-7 h-7 rounded-full border border-slate-600 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition">
+
+              <svg class="w-4 h-4" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24"
+                stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m22 2-7 20-4-9-9-4 20-7z"/>
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M22 2 11 13"/>
+              </svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- Company Links -->
+        <div>
+          <h3 class="text-xs font-bold text-[#faa51b] mb-4">
+            Company
+          </h3>
+
+          <ul class="space-y-3 text-xs text-slate-300">
+            <li><a href="#" class="hover:text-amber-400 transition">About</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Careers</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Press</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Contact</a></li>
+          </ul>
+        </div>
+
+
+        <!-- Services Links -->
+        <div>
+          <h3 class="text-xs font-bold text-[#faa51b] mb-4">
+            Services
+          </h3>
+
+          <ul class="space-y-3 text-xs text-slate-300">
+            <li><a href="#" class="hover:text-amber-400 transition">Bike</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Car</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">AC Car</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Car Rental</a></li>
+          </ul>
+        </div>
+
+
+        <!-- Support Links -->
+        <div>
+          <h3 class="text-xs font-bold text-[#faa51b] mb-4">
+            Support
+          </h3>
+
+          <ul class="space-y-3 text-xs text-slate-300">
+            <li><a href="#" class="hover:text-amber-400 transition">Help center</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Safety</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Terms</a></li>
+            <li><a href="#" class="hover:text-amber-400 transition">Privacy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+
+      <!-- Bottom Footer -->
+      <div class="border-t border-slate-700 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+
+        <p class="text-[11px] text-slate-500">
+          © 2026 Raahi. All rights reserved.
+        </p>
+
+        <div class="relative">
+          <select class="bg-transparent text-slate-400 text-[11px] outline-none cursor-pointer">
+            <option class="text-black" value="en">English</option>
+            <option class="text-black" value="ur">Urdu</option>
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</div>
+<!-- footer end -->
+
+</body>
+</html>
